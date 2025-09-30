@@ -1,0 +1,6 @@
+Welcome to the rust_multi_layer wiki!
+Pages in the wiki detail ways of customising the model to allow for additional functionality. Note that the model calculations are performed using the Rust programming language so there is some difficulty in changing model behaviour.
+
+As an overview, the model takes in user input via the front end interface (the python module called `general_model`) which is then stored in the droplet classes. Calling integrate turns the droplet data into a large vector representing the droplet state. This vector is split into 5 sections: log_solvent_mass, temperature, log_solute_mass, log_particle_mass and velocity+position. This large state vector is then fed into SciPy's `solve_ivp` function alongside the Rust code model to update the state.
+
+To allow for interoperation between compiled and fast Rust code with the easy to use python interface, PyO3 and maturin were used. Inside the `lib.rs` file in `\src` you'll see the different Rust functions the python side of the program runs to update the droplet. These functions are all decorated with `#[pyfunction]` from PyO3 to allow for conversion between Rust and python types. These decorated functions are then declared in the `rust_model` function to expose them to the python side when the wheel is installed. 
